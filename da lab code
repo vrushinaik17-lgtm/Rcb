@@ -1,0 +1,259 @@
+(Probability Distribution)
+import pandas as pd
+
+df = pd.read_csv("players_info.csv")
+print(df.head())
+print(df.columns)
+
+total = len(df)
+print("Total Players =", total)
+
+for col in ["gender", "batting_style", "bowling_style",
+            "position", "country"]:
+    f = df[col].value_counts()
+    p = f / total
+    result = pd.DataFrame({
+        "Frequency": f,
+        "Probability": p,
+        "Percentage": p * 100
+    })
+    print("\n", col)
+    print(result)
+    print("Total Probability =", p.sum())
+
+
+2
+(Binomial Distribution)
+from math import comb
+import pandas as pd
+import matplotlib.pyplot as plt
+
+n, p = 10, 0.8
+q = 1 - p
+
+values = [comb(n,x)*p**x*q**(n-x) for x in range(11)]
+
+print("P(X=10) =", values[10])
+print("P(X<=7) =", sum(values[:8]))
+
+df = pd.DataFrame({
+    "Visitors Buying": range(11),
+    "Probability": values
+})
+print(df)
+print("Total Probability =", sum(values))
+
+plt.bar(range(11), values)
+plt.xlabel("Visitors Buying")
+plt.ylabel("Probability")
+plt.title("Binomial Distribution")
+plt.show()
+
+
+3
+(Probability of SAT Scores)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("sat_score.csv")
+print(df.head())
+print(df.columns)
+
+total = len(df)
+less = len(df[df["SAT_score"] < 800])
+more = len(df[df["SAT_score"] > 1300])
+
+print("Total Students =", total)
+print("Below 800 =", less, "Probability =", less/total)
+print("Above 1300 =", more, "Probability =", more/total)
+
+plt.hist(df["SAT_score"], bins=20)
+plt.title("Distribution of SAT Scores")
+plt.xlabel("SAT Score")
+plt.ylabel("Number of Students")
+plt.show()
+
+
+
+
+4
+(One-Sample t-Test
+Dataset: InternetMobileTime.csv)
+import pandas as pd
+from scipy.stats import ttest_1samp
+
+df = pd.read_csv("InternetMobileTime.csv")
+print(df.head())
+print(df.columns)
+
+print("Total =", len(df))
+print("Mean =", df["MobileTime"].mean())
+
+t, p = ttest_1samp(df["MobileTime"], 144)
+
+print("t-statistic =", t)
+print("p-value =", p)
+
+if p < 0.05:
+    print("Reject the Null Hypothesis")
+    print("Mean is different from 144")
+else:
+    print("Fail to Reject the Null Hypothesis")
+
+
+
+
+5
+(Independent Two-Sample t-Test
+Dataset: Luggage.csv)
+import pandas as pd
+from scipy.stats import ttest_ind
+
+df = pd.read_csv("Luggage.csv")
+print(df.head())
+
+a = df[df["Wing"] == "A"]["DeliveryTime"]
+b = df[df["Wing"] == "B"]["DeliveryTime"]
+
+print("Wing A Mean =", a.mean())
+print("Wing B Mean =", b.mean())
+
+t, p = ttest_ind(a, b)
+
+print("t-statistic =", t)
+print("p-value =", p)
+
+if p < 0.05:
+    print("Reject the Null Hypothesis")
+    print("Significant Difference")
+else:
+    print("Fail to Reject the Null Hypothesis")
+    print("No Significant Difference")
+
+
+
+
+6
+(Paired t-Test
+Dataset: Concrete.csv)
+import pandas as pd
+from scipy.stats import ttest_rel
+
+df = pd.read_csv("Concrete.csv")
+print(df.head())
+
+a = df["2_days"]
+b = df["7_days"]
+
+print("2 Days Mean =", a.mean())
+print("7 Days Mean =", b.mean())
+
+t, p = ttest_rel(a, b)
+
+print("t-statistic =", t)
+print("p-value =", p)
+
+if p < 0.01:
+    print("Reject the Null Hypothesis")
+else:
+    print("Fail to Reject the Null Hypothesis")
+
+
+
+
+
+
+7
+(Chi-Square Test
+Dataset: Promotions.csv)
+import pandas as pd
+from scipy.stats import chi2_contingency
+
+df = pd.read_csv("Promotions.csv")
+print(df)
+
+observed = [[15, 9], [16, 15]]
+
+chi, p, dof, expected = chi2_contingency(
+    observed, correction=False
+)
+
+print("Expected Frequencies:")
+print(expected)
+
+print("Chi-Square =", chi)
+print("Degrees of Freedom =", dof)
+print("p-value =", p)
+
+if p < 0.05:
+    print("Reject the Null Hypothesis")
+else:
+    print("Fail to Reject the Null Hypothesis")
+
+
+
+
+8
+(One-Way ANOVA
+Dataset: AOVData.csv)
+import pandas as pd
+from scipy.stats import f_oneway
+
+df = pd.read_csv("AOVData.csv")
+print(df.head())
+print(df.columns)
+
+print("Total =", len(df))
+print(df["FuelType"].unique())
+
+print(df.groupby("FuelType")["CarbonEmission"].mean())
+
+groups = [
+    df[df["FuelType"] == fuel]["CarbonEmission"]
+    for fuel in ["Petrol", "Diesel", "Hybrid", "Electric"]
+]
+
+f, p = f_oneway(*groups)
+
+print("F-statistic =", f)
+print("p-value =", p)
+
+if p < 0.05:
+    print("Reject the Null Hypothesis")
+else:
+    print("Fail to Reject the Null Hypothesis")
+
+
+
+
+9
+(Correlation Analysis
+Dataset: laptops.csv)
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("laptops.csv")
+print(df.head())
+print(df.columns)
+
+numeric = df.select_dtypes(include="number")
+corr = numeric.corr()
+
+print("Correlation Matrix:")
+print(corr)
+
+price = corr["Price"].sort_values(ascending=False)
+print("\nCorrelation with Price:")
+print(price)
+
+other = price.drop("Price")
+strongest = other.abs().idxmax()
+
+print("Strongest Relationship =", strongest)
+print("Correlation =", other[strongest])
+
+other.sort_values().plot(kind="barh")
+plt.xlabel("Correlation")
+plt.ylabel("Factors")
+plt.title("Laptop Price Correlation")
+plt.show()
