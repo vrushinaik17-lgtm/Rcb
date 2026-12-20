@@ -1,0 +1,429 @@
+PROGRAM 1 COLLEGE PAGE
+<html>
+<head>
+ <title>College Page</title>
+</head>
+<body>
+<h1>SSMRV College</h1>
+<h2>Welcome to Web Programming Lab</h2>
+ <p>This is my first HTML Program.</p>
+  <hr>
+</body>
+</html>
+
+
+
+
+
+
+2 TEXT FORMATTING
+<html>
+<head>
+<title>Text Formatting</title>
+</head>
+<body>
+    <b>Bold Text</b><br>
+    <i>Italic Text</i><br>
+    <u>Underline Text</u><br>
+    H<sub>2</sub>O<br>
+    X<sup>2</sup>
+</body>
+</html>
+
+
+
+
+
+3 HYPERLINK
+<html>
+<head>
+    <title>Hyperlink</title>
+</head>
+<body>
+ <a href="https://www.google.com">Google</a><br>
+  <a href="page2.html">Go to Page2</a>
+</body>
+</html>
+
+
+
+
+
+
+
+4 IMAGE 
+<html>
+<head>
+<title>Image</title>
+</head>
+<body>
+<h2>My Image</h2>
+<img src="flower.jpg" width="300"
+height="200" alt="Flower Image">
+</body>
+</html>
+
+
+
+
+
+
+
+5 TIME TABLE <html>
+<head>
+<title>Time Table</title>
+<style>
+table,td,th {
+border:1px solid black;
+border-collapse:collapse;
+}
+td,th {padding:10px;}
+</style>
+</head>
+<body>
+<h2>TIME TABLE</h2>
+<table>
+<tr>
+<th>DAY</th>
+<th>9-10</th>
+<th>10-11</th>
+<th>11-12</th>
+<th>12-1</th>
+<th>1-2</th>
+<th>2-3</th>
+<th>3-4</th>
+</tr>
+<tr>
+<td>Monday</td>
+<td>HTML</td>
+<td colspan="2">WEB LAB</td>
+<td rowspan="6">LUNCH BREAK</td>
+<td>JAVA</td>
+<td>PYTHON</td>
+<td>MATHS</td>
+</tr>
+<tr>
+<td>Tuesday</td>
+<td>JAVA</td>
+<td>PYTHON</td>
+<td>MATHS</td>
+<td>DBMS</td>
+<td>WEB</td>
+<td>SPORTS</td>
+</tr>
+<tr>
+<td>Wednesday</td>
+<td>ADA</td>
+<td>ENGLISH</td>
+<td>HTML</td>
+<td>JAVA</td>
+<td>PYTHON</td>
+<td>DBMS</td>
+</tr>
+</table>
+</body>
+</html>
+
+
+
+
+
+
+
+6  OR $ UNORDER LIST
+<html>
+<head>
+<title>Lists</title>
+</head>
+<body>
+<h3>Ordered List</h3>
+<ol>
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+</ol>
+<h3>Unordered List</h3>
+<ul>
+<li>Python</li>
+<li>Java</li>
+<li>PHP</li>
+</ul>
+<h3>Definition List</h3>
+<dl>
+<dt>HTML</dt>
+<dd>Hyper Text Markup Language</dd>
+<dt>CSS</dt>
+<dd>Cascading Style Sheet</dd>
+</dl>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+7 STUDENT REG
+<html>
+<body>
+<h2>Student Registration</h2>
+<form>
+Name: <input type="text"><br><br>
+Email: <input type="email"><br><br>
+Password: <input type="password"><br><br>
+Gender:
+<input type="radio" name="g">Male
+<input type="radio" name="g">Female<br><br>
+Course:
+<select>
+<option>BCA</option>
+<option>BBA</option>
+<option>MCA</option>
+</select><br><br>
+Languages:
+<input type="checkbox">English
+<input type="checkbox">Kannada<br><br>
+Address:<br>
+<textarea></textarea><br><br>
+<input type="submit" value="Register">
+<input type="reset" value="Clear">
+</form>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+8    NAV SEMNETIC
+<html>
+<body>
+<header>
+<h1>ABC College</h1>
+<p>Welcome to College Website</p>
+</header>
+<nav>
+<a href="#about">About</a> |
+<a href="#courses">Courses</a> |
+<a href="#contact">Contact</a>
+</nav>
+<section id="about">
+<h2>About College</h2>
+<p>ABC College provides quality education.</p>
+</section>
+<article id="courses">
+<h2>Courses Offered</h2>
+<p>BCA focuses on computer applications.</p>
+</article>
+<footer id="contact">© 2026 ABC College</footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+9 INLINE TY OF CSS
+<html>
+<head>
+<title>Types of CSS</title>
+<style>
+p {color:green; font-size:20px;}
+.box {background:lightyellow; padding:20px;}
+</style>
+</head>
+<body>
+<h3>Inline CSS</h3>
+<p style="color:red">This is Inline CSS.</p>
+<h3>Internal CSS</h3>
+<p>This is Internal CSS.</p>
+<h3>External CSS Demonstration</h3>
+<div class="box">This is External CSS.</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+10 CSS PROPERTIES
+<html>
+<head>
+<style>
+* {font-family:Arial;}
+h2 {color:blue;}
+.course {background:lightyellow;}
+#bca {color:green;}
+p {font-size:18px;}
+</style>
+</head>
+<body>
+<h2>CSS Properties</h2>
+<div class="course">
+<h3 id="bca">Bachelor of Computer Applications</h3>
+<p>Welcome to Web Programming Course.</p>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+11 BOX MODEL
+<html>
+<head>
+<style>
+.box1 {
+width:250px;
+padding:20px;
+margin:20px;
+border:2px solid blue;
+background:lightblue;
+}
+.box2 {
+width:300px;
+padding:30px;
+margin:30px;
+border:4px solid green;
+background:lightyellow;
+}
+</style>
+</head>
+<body>
+<h2>CSS Box Model</h2>
+<div class="box1">Box 1</div>
+<div class="box2">Box 2</div>
+</body>
+</html>
+
+
+
+
+
+
+
+12 CSS GRID
+<html>
+<head>
+<style>
+.grid {
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+.box {
+background:lightblue;
+padding:20px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+<h2>CSS Grid Layout</h2>
+<div class="grid">
+<div class="box">Web Programming</div>
+<div class="box">Software Engineering</div>
+<div class="box">Data Analytics</div>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+13  AIRTHMETIC OP
+<html>
+<body>
+<h2>Arithmetic Operations</h2>
+<input id="a" placeholder="First number"><br><br>
+<input id="b" placeholder="Second number"><br><br>
+<button onclick="cal('+')">Addition</button>
+<button onclick="cal('-')">Subtraction</button>
+<button onclick="cal('*')">Multiplication</button>
+<button onclick="cal('/')">Division</button>
+<button onclick="cal('**')">Exponential</button>
+<h3 id="r"></h3>
+<script>
+function cal(op) {
+let a=Number(a1.value), b=Number(b1.value);
+let x=op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:op=='/'?a/b:a**b;
+r.innerHTML="Result = "+x;
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+14 EVEN OR ODD
+<html>
+<body>
+<h2>Even or Odd</h2>
+<input id="n" placeholder="Enter a number">
+<button onclick="check()">Check</button>
+<h3 id="r"></h3>
+<script>
+function check() {
+let n=Number(document.getElementById("n").value);
+if(n%2==0)
+r.innerHTML="Even Number";
+else
+r.innerHTML="Odd Number";
+}
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+15 FACTORIAL
+<html>
+<body>
+<h2>Factorial</h2>
+<input id="n" placeholder="Enter a number">
+<button onclick="fact()">Calculate</button>
+<h3 id="r"></h3>
+<script>
+function fact() {
+let n=Number(document.getElementById("n").value);
+let f=1;
+for(let i=1;i<=n;i++)
+f=f*i;
+r.innerHTML="Factorial = "+f;
+}
+</script>
+</body>
+</html>
+
